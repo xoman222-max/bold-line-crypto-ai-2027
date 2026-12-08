@@ -38,6 +38,12 @@ PREDICTION = (
     "by an AI agent, with no human ever signing the transaction."
 )
 
+# The competition gate: one line, UTF-8, 1-200 characters, non-blank.
+# Fail loudly here rather than shipping an entry the grader rejects.
+assert PREDICTION == PREDICTION.strip(), "prediction must not carry edge whitespace"
+assert "\n" not in PREDICTION, "prediction must be a single line"
+assert 1 <= len(PREDICTION) <= 200, "prediction must be 1-200 characters"
+
 
 def main() -> None:
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
